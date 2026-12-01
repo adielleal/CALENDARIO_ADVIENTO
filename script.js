@@ -5,7 +5,7 @@
 // Cambia a true para probar todos los días.
 // Antes de publicar, déjalo en false.
 
-const MODO_PRUEBA = false;
+const MODO_PRUEBA = true;
 
 
 // ====================================
