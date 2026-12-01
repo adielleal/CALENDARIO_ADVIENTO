@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un diciembre para ti ❤️</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="snow-container" id="snow"></div>
+
+    <header class="encabezado">
+        <p class="etiqueta">UNA SORPRESA PARA ALGUIEN ESPECIAL</p>
+
+        <h1>Un diciembre para ti</h1>
+
+        <p class="subtitulo">
+            24 días, 24 razones y un cariño enorme.
+        </p>
+
+        <div class="decoracion">✦ ❄ ✦</div>
+    </header>
+
+    <main>
+
+        <section class="introduccion">
+            <h2>¡Feliz Navidad, mi niña!</h2>
+
+            <p>
+                He preparado algo especial para ti.
+                Cada día encontrarás una pequeña sorpresa,
+                una palabra y un mensaje que quiero compartir contigo.
+            </p>
+
+            <p class="frase">
+                Abre una ventanita cada día. ❤️
+            </p>
+        </section>
+
+        <section class="progreso">
+            <div class="progreso-texto">
+                <span>Tu recorrido navideño</span>
+                <span id="contador">0 / 24 días</span>
+            </div>
+
+            <div class="barra">
+                <div class="barra-relleno" id="barraRelleno"></div>
+            </div>
+        </section>
+
+        <button id="reiniciarProgreso" class="boton-reiniciar">
+    Reiniciar progreso
+</button>
+
+        <section class="calendario" id="calendario">
+            <!-- Los 24 días se generan desde JavaScript -->
+        </section>
+
+        <p class="mensaje-final">
+            Hecho con mucho amor para ti. ❤️
+        </p>
+
+    </main>
+
+    <!-- VENTANA DE LA CARTA -->
+
+    <div class="modal" id="modal">
+
+        <div class="carta-contenedor">
+
+            <button class="cerrar" id="cerrarModal">×</button>
+
+            <div class="carta-decoracion">✦</div>
+
+            <p class="carta-dia" id="cartaDia">DÍA 1</p>
+
+            <h2 id="cartaTitulo">Creatividad</h2>
+
+            <div class="separador">❄</div>
+
+            <div class="carta-contenido" id="cartaContenido"></div>
+
+            <div class="firma">
+                Con mucho amor ❤️
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Navidad 2026 · Hecho especialmente para ti ❤️</p>
+    </footer>
+
+    <script src="cartas.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #3b101b, #641f2d, #35101b);
+    color: #fff8e7;
+    overflow-x: hidden;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.etiqueta {
+    color: #d4af70;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.encabezado h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 9vw, 90px);
+    color: #f5d99b;
+    font-weight: normal;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: #f2dfcf;
+    margin-top: 10px;
+}
+
+.decoracion {
+    color: #d4af70;
+    margin-top: 25px;
+    font-size: 22px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    width: 90%;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    text-align: center;
+    background: rgba(255, 248, 231, 0.08);
+    border: 1px solid rgba(212, 175, 112, 0.3);
+    border-radius: 18px;
+    padding: 30px 25px;
+    margin-bottom: 35px;
+}
+
+.introduccion h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 40px;
+    color: #f5d99b;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.introduccion p {
+    color: #f5e9dd;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.introduccion .frase {
+    color: #e8c88f;
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+/* PROGRESO */
+
+.progreso {
+    margin: 30px 0;
+}
+
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #f5dfbd;
+    margin-bottom: 10px;
+}
+
+.barra {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.barra-relleno {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #c49a55, #f5d99b);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* CALENDARIO */
+
+.calendario {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.dia {
+    position: relative;
+    min-height: 125px;
+    border: 1px solid rgba(212, 175, 112, 0.6);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #873747, #5a1c2a);
+    color: #f5d99b;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.dia:hover:not(.bloqueado) {
+    transform: translateY(-5px);
+    background: linear-gradient(145deg, #a34b5d, #742839);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.numero {
+    font-size: 35px;
+    font-weight: 700;
+    font-family: 'Great Vibes', cursive;
+}
+
+.texto-dia {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.icono-dia {
+    font-size: 17px;
+}
+
+/* DÍAS BLOQUEADOS */
+
+.dia.bloqueado {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 248, 231, 0.4);
+    cursor: not-allowed;
+}
+
+.dia.bloqueado .numero {
+    color: rgba(255, 248, 231, 0.5);
+}
+
+/* DÍAS ABIERTOS */
+
+.dia.abierto {
+    background: linear-gradient(145deg, #d1ad70, #a67b42);
+    color: #481725;
+}
+
+.dia.abierto .numero {
+    color: #481725;
+}
+
+/* CARTA */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(20, 5, 10, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.activo {
+    display: flex;
+    animation: aparecer 0.3s ease;
+}
+
+.carta-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #fff8e7;
+    color: #4a2028;
+    padding: 45px 35px;
+    border-radius: 15px;
+    border: 3px solid #d4af70;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.4);
+    animation: subir 0.4s ease;
+}
+
+.cerrar {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: none;
+    font-size: 30px;
+    color: #7b303d;
+    cursor: pointer;
+}
+
+.carta-decoracion {
+    text-align: center;
+    color: #c39a5a;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.carta-dia {
+    text-align: center;
+    color: #a67b42;
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.carta-contenedor h2 {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 55px;
+    font-weight: normal;
+    color: #722f37;
+    margin-top: 10px;
+}
+
+.separador {
+    text-align: center;
+    color: #c39a5a;
+    font-size: 25px;
+    margin: 15px 0 25px;
+}
+
+.carta-contenido {
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+    color: #55343a;
+    text-align: left;
+}
+
+.firma {
+    text-align: center;
+    margin-top: 35px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #a34b5d;
+}
+
+/* FOOTER */
+
+.mensaje-final {
+    text-align: center;
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #f5d99b;
+    margin: 45px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: rgba(255, 248, 231, 0.6);
+    font-size: 11px;
+}
+
+/* NIEVE */
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.nieve {
+    position: absolute;
+    top: -15px;
+    color: white;
+    animation: caer linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .calendario {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .dia {
+        min-height: 105px;
+    }
+
+    .numero {
+        font-size: 30px;
+    }
+
+    .carta-contenedor {
+        padding: 40px 22px;
+    }
+
+    .carta-contenedor h2 {
+        font-size: 45px;
+    }
+
+    .carta-contenido {
+        font-size: 13px;
+    }
+}
+
+.boton-reiniciar {
+    display: block;
+    margin: 15px auto;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #d4af70;
+    border-radius: 20px;
+    color: #f5d99b;
+    cursor: pointer;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.boton-reiniciar:hover {
+    background: #d4af70;
+    color: #481725;
+}
+
+/* DÍA 24 - ESPECIAL NAVIDAD */
+
+.dia:last-child {
+    background: linear-gradient(145deg, #d4af37, #f5df9b, #b8860b);
+    border: 2px solid #ffe8a3;
+    color: #542b17;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.35);
+}
+
+.dia:last-child .numero {
+    color: #542b17;
+}
+
+.dia:last-child .icono-dia {
+    color: #542b17;
+}
+
+.dia:last-child:hover:not(.bloqueado) {
+    background: linear-gradient(145deg, #f5df9b, #d4af37);
+    box-shadow: 0 0 25px rgba(255, 215, 100, 0.65);
+    transform: translateY(-6px);
+}
+
+.dia:last-child.bloqueado {
+    background: linear-gradient(145deg, #806b38, #655126);
+    border-color: #b99b50;
+    color: #e5d39c;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.texto-navidad {
+    display: block;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    color: #542b17;
+}
